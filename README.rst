@@ -158,7 +158,8 @@ To remove the ``wg0`` interface from the autostart, run the command:
     sudo wg-autostart disable wg0
 
 
-Steps for Installation on DSM 7.4
+Steps for Installation on DSM 7.4:
+----------------------------------
 
 • Manual Install: Open Package Center on your Synology NAS, click Manual Install, and upload your generated *_DSM7.4.spk file.
 • Privilege Approval: Because DSM 7.0+ requires third-party packages to run under the package user, DSM will prompt you to acknowledge that the package requires elevated permissions on first install—click Agree to complete installation.
@@ -182,6 +183,16 @@ if successful, you will get something like:
    {"action":"prepare","error":{"code":0},"stage":"prepare","success":true}
 
 (which loads the wireguard.ko kernel module and sets up capabilities so wg and wg-quick work without root).
+
+Very Important Note:
+--------------------
+
+if your setup or goal is to be able to use docker image WG-Easy on Synology NAS as a docker container and not to manage Wireguard via the host, then we recommend disabling host wg-autostart:
+Run the following on the NAS host ensures the host package only loads the wireguard kernel module on boot and leaves wg0 completely to wg-easy without any conflict.
+
+.. code-block::
+
+  sudo wg-autostart disable wg0
 
 Compiling
 ---------
