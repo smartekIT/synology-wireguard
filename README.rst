@@ -197,6 +197,39 @@ Run the following on the NAS host ensures the host package only loads the wiregu
 
 More information on how to setup WG-Easy docker image `here <https://www.blackvoid.club/wireguard-vpn-for-your-synology-nas/>`_
 
+Using with ``wg-easy`` (Docker)
+------------------------------
+
+When using ``wg-easy`` in Docker on a fresh installation, you only need to run ``sudo synopkg start WireGuard`` once (and set up the boot task)—skip ``wg-autostart`` completely.
+
+Here is what each command does on DSM 7.x:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 18 52
+
+   * - Command
+     - Need it for ``wg-easy``?
+     - What it does
+   * - **``sudo synopkg start WireGuard``**
+     - **Yes (run once)**
+     - Tells DSM Package Center to start the package (which runs ``/var/packages/WireGuard/scripts/start`` under the hood), loads ``wireguard.ko`` into the kernel, and marks the package as **Running** in Package Center.
+   * - **``sudo /var/packages/WireGuard/scripts/start``**
+     - **No (manual/boot only)**
+     - Redundant if you just ran ``sudo synopkg start WireGuard``. You only need this path inside **DSM Task Scheduler (Triggered Task → Boot-up, user:** ``root`` **)** so DSM reloads ``wireguard.ko`` with root privileges after a reboot.
+   * - **``sudo wg-autostart enable wg0``**
+     - **No (skip)**
+     - Only used when running a host-level tunnel via ``/etc/wireguard/wg0.conf`` directly on DSM. Since ``wg-easy`` manages ``wg0`` inside Docker, you do not want this enabled on the host.
+
+Clean Install Checklist for WG-Easy dontainer on Synology NAS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Manually install your ``.spk`` via **Package Center** (click **Agree** on the privilege warning).
+2. SSH into the NAS and run **``sudo synopkg start WireGuard``** once to load ``wireguard.ko`` immediately.
+3. In **Control Panel → Task Scheduler**, add a **Boot-up** triggered task running as **``root``** with the command ``/var/packages/WireGuard/scripts/start`` so ``wireguard.ko`` reloads automatically after every reboot.
+4. Start your **``wg-easy``** Docker container.
+
+
 Compiling
 ---------
 I've used docker to compile everything, as ``pkgscripts-ng`` clutters the file
