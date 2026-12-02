@@ -97,12 +97,11 @@ jobs:
       matrix:
         # see https://kb.synology.com/en-uk/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have
         PACKAGE_ARCH:
-        #include:
         #- apollolake  # e.g. DS918+
         #- armada37xx
         #- armada38x
         #- avoton
-        - braswell  # e.g. DS716+II
+        - braswell  # e.g. DS216+II DS916+
         #- broadwell
         #- broadwellnk
         #- bromolow
