@@ -6,7 +6,6 @@ fi
 
 if [ -z ${PACKAGE_ARCH+x} ]; then
     echo "PACKAGE_ARCH is undefined. Please find and set you package arch:" 1>&2
-    echo "https://synology.com" 1>&2
     exit 2
 fi
 
@@ -18,9 +17,17 @@ fi
 cd /
 set -e
 
-export WIREGUARD_VERSION=$(wget -q https://zx2c4.com -O - | grep -oP '\/wireguard-linux-compat\/tag\/\?h=v\K[.0-9]*' | head -n 1)
-export WIREGUARD_TOOLS_VERSION=$(wget -q https://zx2c4.com -O - | grep -oP '\/wireguard-tools\/tag\/\?h=v\K[.0-9]*' | head -n 1)
-export LIBMNL_VERSION=$(wget -U "Mozilla/5.0" -q 'https://netfilter.org' -O - | grep -oP 'a href="libmnl-\K[0-9.]*' | head -n 1 | sed 's/.\{1\}$//')
+ZX_HOST="://zx2c4.com"
+NF_HOST="netfilter.org"
+GH_HOST="github.com"
+
+export WIREGUARD_VERSION=$(wget -q "https://${ZX_HOST}/wireguard-linux-compat/refs/" -O - | grep -oP '\/wireguard-linux-compat\/tag\/\?h=v\K[.0-9]*' | head -n 1)
+export WIREGUARD_VERSION="${WIREGUARD_VERSION:-1.0.20220627}"
+
+export WIREGUARD_TOOLS_VERSION=$(wget -q "https://${ZX_HOST}/wireguard-tools/refs/" -O - | grep -oP '\/wireguard-tools\/tag\/\?h=v\K[.0-9]*' | head -n 1)
+export WIREGUARD_TOOLS_VERSION="${WIREGUARD_TOOLS_VERSION:-1.0.20260223}"
+
+export LIBMNL_VERSION=$(wget -U "Mozilla/5.0" -q "https://${NF_HOST}/projects/libmnl/files/?C=M;O=D" -O - | grep -oP 'a href="libmnl-\K[0-9.]*' | head -n 1 | sed 's/.\{1\}$//')
 export LIBMNL_VERSION="${LIBMNL_VERSION:-1.0.5}"
 
 echo "WireGuard version:        $WIREGUARD_VERSION"
@@ -30,7 +37,7 @@ echo
 
 # Fetch Synology toolchain
 if [[ ! -d /pkgscripts-ng ]] || [ -z "$(ls -A /pkgscripts-ng)" ]; then
-    git clone -b DSM${DSM_VER} https://github.com
+    git clone -b DSM${DSM_VER} "https://${GH_HOST}/SynologyOpenSource/pkgscripts-ng.git"
 else
     echo "Existing pkgscripts-ng repo found. Pulling latest from origin."
     cd /pkgscripts-ng
@@ -59,9 +66,9 @@ cp -p "$package_dir/template/conf/privilege" "$package_dir/conf/privilege" && se
 cp -p "$package_dir/template/SynoBuildConf/depends" "$package_dir/SynoBuildConf/depends" && sed -i "s/DSM_VER/$DSM_VER/" "$package_dir/SynoBuildConf/depends"
 
 # Pre-download required source tarballs locally before entering chroot
-wget -U "Mozilla/5.0" -q -N -P "$package_dir" "https://netfilter.org{LIBMNL_VERSION}.tar.bz2"
-wget -q -N -P "$package_dir" "https://zx2c4.com{WIREGUARD_VERSION}.tar.xz"
-wget -q -N -P "$package_dir" "https://zx2c4.com{WIREGUARD_TOOLS_VERSION}.tar.xz"
+wget -U "Mozilla/5.0" -q -N -P "$package_dir" "https://${NF_HOST}/projects/libmnl/files/libmnl-${LIBMNL_VERSION}.tar.bz2"
+wget -q -N -P "$package_dir" "https://${ZX_HOST}/wireguard-linux-compat/snapshot/wireguard-linux-compat-${WIREGUARD_VERSION}.tar.xz"
+wget -q -N -P "$package_dir" "https://${ZX_HOST}/wireguard-tools/snapshot/wireguard-tools-${WIREGUARD_TOOLS_VERSION}.tar.xz"
 
 # Install the toolchain for the given package arch and DSM version
 build_env="/build_env/ds.$PACKAGE_ARCH-$DSM_VER"
