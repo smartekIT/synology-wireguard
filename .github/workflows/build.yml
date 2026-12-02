@@ -32,7 +32,7 @@ on:  # https://docs.github.com/en/actions/reference/events-that-trigger-workflow
       DSM_VERSION:
         description: 'DSM Version'
         required: true
-        default: '7.2'
+        default: '7.4'
 
 
 defaults:
