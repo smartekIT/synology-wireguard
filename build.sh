@@ -68,9 +68,9 @@ cp -p "$package_dir/template/conf/privilege" "$package_dir/conf/privilege" && se
 cp -p "$package_dir/template/SynoBuildConf/depends" "$package_dir/SynoBuildConf/depends" && sed -i "s/DSM_VER/$DSM_VER/" "$package_dir/SynoBuildConf/depends"
 
 # Pre-download required source tarballs locally before entering chroot
-wget -U "Mozilla/5.0" -q -N -P "$package_dir" "https://${NF_HOST}/projects/libmnl/files/libmnl-${LIBMNL_VERSION}.tar.bz2"
-wget -q -N -P "$package_dir" "https://${ZX_HOST}/wireguard-linux-compat/snapshot/wireguard-linux-compat-${WIREGUARD_VERSION}.tar.xz"
-wget -q -N -P "$package_dir" "https://${ZX_HOST}/wireguard-tools/snapshot/wireguard-tools-${WIREGUARD_TOOLS_VERSION}.tar.xz"
+wget -U "Mozilla/5.0" -O "$package_dir/libmnl-${LIBMNL_VERSION}.tar.bz2" "https://${NF_HOST}/projects/libmnl/files/libmnl-${LIBMNL_VERSION}.tar.bz2"
+wget -O "$package_dir/wireguard-linux-compat-${WIREGUARD_VERSION}.tar.xz" "https://${ZX_HOST}/wireguard-linux-compat/snapshot/wireguard-linux-compat-${WIREGUARD_VERSION}.tar.xz"
+wget -O "$package_dir/wireguard-tools-${WIREGUARD_TOOLS_VERSION}.tar.xz" "https://${ZX_HOST}/wireguard-tools/snapshot/wireguard-tools-${WIREGUARD_TOOLS_VERSION}.tar.xz"
 
 # Install the toolchain for the given package arch and DSM version
 build_env="/build_env/ds.$PACKAGE_ARCH-$DSM_VER"
