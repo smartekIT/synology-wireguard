@@ -43,7 +43,7 @@ defaults:
 env:
   # Index browsing: https://archive.synology.com/download/ToolChain/toolkit
   SYNO_TOOLKIT_BASE_URL: https://global.synologydownload.com/download/ToolChain/toolkit
-  DSM_VERSION: '7.2'
+  DSM_VERSION: '7.4'
 
 
 jobs:
@@ -97,25 +97,26 @@ jobs:
       matrix:
         # see https://kb.synology.com/en-uk/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have
         PACKAGE_ARCH:
-        - apollolake  # e.g. DS918+
-        - armada37xx
-        - armada38x
-        - avoton
+        #include:
+        #- apollolake  # e.g. DS918+
+        #- armada37xx
+        #- armada38x
+        #- avoton
         - braswell  # e.g. DS716+II
-        - broadwell
-        - broadwellnk
-        - bromolow
+        #- broadwell
+        #- broadwellnk
+        #- bromolow
         #- cedarview  # no DSM 7.2 support
-        - denverton  # e.g. RS2418+
-        - geminilake
-        - grantley
-        - kvmx64
-        - monaco
-        - purley
-        - r1000
-        - rtd1296
-        - rtd1619b
-        - v1000
+        #- denverton  # e.g. RS2418+
+        #- geminilake
+        #- grantley
+        #- kvmx64
+        #- monaco
+        #- purley
+        #- r1000
+        #- rtd1296
+        #- rtd1619b
+        #- v1000
 
     steps:
     - name: Determine effective DSM version
