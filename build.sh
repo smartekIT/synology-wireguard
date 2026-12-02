@@ -37,7 +37,9 @@ echo
 
 # Fetch Synology toolchain
 if [[ ! -d /pkgscripts-ng ]] || [ -z "$(ls -A /pkgscripts-ng)" ]; then
-    git clone -b DSM${DSM_VER} "https://${GH_HOST}/SynologyOpenSource/pkgscripts-ng.git"
+    git clone -b "DSM${DSM_VER}" "https://${GH_HOST}/SynologyOpenSource/pkgscripts-ng.git" || \
+    git clone -b "DSM7.3" "https://${GH_HOST}/SynologyOpenSource/pkgscripts-ng.git" || \
+    git clone "https://${GH_HOST}/SynologyOpenSource/pkgscripts-ng.git"
 else
     echo "Existing pkgscripts-ng repo found. Pulling latest from origin."
     cd /pkgscripts-ng
