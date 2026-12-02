@@ -157,16 +157,17 @@ To remove the ``wg0`` interface from the autostart, run the command:
 
     sudo wg-autostart disable wg0
 
-
 Steps for Installation on DSM 7.4:
 ----------------------------------
 
-• Manual Install: Open Package Center on your Synology NAS, click Manual Install, and upload your generated *_DSM7.4.spk file.
-• Privilege Approval: Because DSM 7.0+ requires third-party packages to run under the package user, DSM will prompt you to acknowledge that the package requires elevated permissions on first install—click Agree to complete installation.
-• SSH Activation: After installing, SSH into your NAS and start the package once via:
+* Manual Install: Open Package Center on your Synology NAS, click Manual Install, and upload your generated ``*_DSM7.4.spk`` file.
+* Privilege Approval: Because DSM 7.0+ requires third-party packages to run under the package user, DSM will prompt you to acknowledge that the package requires elevated permissions on first install—click Agree to complete installation.
+* SSH Activation: After installing, SSH into your NAS and start the package once via:
+
 .. code-block::
 
     sudo /var/packages/WireGuard/scripts/start
+
 
 if successful, you will get something like:
 
@@ -221,7 +222,7 @@ Here is what each command does on DSM 7.x:
      - **No (skip)**
      - Only used when running a host-level tunnel via ``/etc/wireguard/wg0.conf`` directly on DSM. Since ``wg-easy`` manages ``wg0`` inside Docker, you do not want this enabled on the host.
 
-Clean Install Checklist for WG-Easy dontainer on Synology NAS
+Clean Install Checklist for WG-Easy Container on Synology NAS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Manually install your ``.spk`` via **Package Center** (click **Agree** on the privilege warning).
@@ -238,7 +239,7 @@ command in this repository:
 
 .. code-block:: bash
 
-    git clone https://github.com/runfalk/synology-wireguard.git
+    git clone https://github.com/smartekIT/synology-wireguard.git
     cd synology-wireguard/
     sudo docker build -t synobuild .
 
