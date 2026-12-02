@@ -158,6 +158,31 @@ To remove the ``wg0`` interface from the autostart, run the command:
     sudo wg-autostart disable wg0
 
 
+Steps for Installation on DSM 7.4
+
+• Manual Install: Open Package Center on your Synology NAS, click Manual Install, and upload your generated *_DSM7.4.spk file.
+• Privilege Approval: Because DSM 7.0+ requires third-party packages to run under the package user, DSM will prompt you to acknowledge that the package requires elevated permissions on first install—click Agree to complete installation.
+• SSH Activation: After installing, SSH into your NAS and start the package once via:
+.. code-block::
+
+    sudo /var/packages/WireGuard/scripts/start
+
+if successful, you will get something like:
+
+   WireGuard has been successfully started
+
+then:
+
+.. code-block::
+
+   sudo synopkg start WireGuard
+
+if successful, you will get something like:
+
+   {"action":"prepare","error":{"code":0},"stage":"prepare","success":true}
+
+(which loads the wireguard.ko kernel module and sets up capabilities so wg and wg-quick work without root).
+
 Compiling
 ---------
 I've used docker to compile everything, as ``pkgscripts-ng`` clutters the file
