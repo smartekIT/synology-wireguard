@@ -181,7 +181,7 @@ Here is what each command does on DSM 7.x:
 I've used Docker to compile everything, as `pkgscripts-ng` clutters the file system quite a bit. First create a Docker image by running the following command in this repository:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/smartekIT/synology-wireguard.git
 cd synology-wireguard/
 sudo docker build -t synobuild .
 ```
@@ -205,7 +205,7 @@ If everything worked you should have a directory called `artifacts` that contain
 
 ### Avoiding timeouts when downloading build files
 
-It can take a long time to pull development files from SourceForge, including occasional timeouts. To get around this, create a folder locally and map it to the `/toolkit_tarballs` Docker volume using the following command: `-v $(pwd)/<path/to/folder>:/toolkit_tarballs` to the `docker run` command listed above. This will allow the development files to be stored on your host machine instead of ephemerally in the container. The image will check for existing development files in that folder and will use them instead of pulling them from SourceForge when possible. You can also download the files directly and put them in the folder you created by downloading them from here: (https://archive.synology.com/download/ToolChain/toolkit/) <DSM_VER> e.g. (https://archive.synology.com/download/ToolChain/toolkit/7.2).
+It can take a long time to pull development files from SourceForge, including occasional timeouts. To get around this, create a folder locally and map it to the `/toolkit_tarballs` Docker volume using the following command: `-v $(pwd)/<path/to/folder>:/toolkit_tarballs` to the `docker run` command listed above. This will allow the development files to be stored on your host machine instead of ephemerally in the container. The image will check for existing development files in that folder and will use them instead of pulling them from SourceForge when possible. You can also download the files directly and put them in the folder you created by downloading them from here: https://archive.synology.com/download/ToolChain/toolkit/ &lt;DSM_VER&gt; e.g. https://archive.synology.com/download/ToolChain/toolkit/7.2
 
 ## Credits
 
