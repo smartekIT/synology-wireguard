@@ -17,7 +17,7 @@ fi
 cd /
 set -e
 
-ZX_HOST="://zx2c4.com"
+ZX_HOST="git.zx2c4.com"
 NF_HOST="netfilter.org"
 GH_HOST="github.com"
 
