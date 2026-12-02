@@ -97,7 +97,7 @@ HP54NL    DS3615xs         bromolow   6.2         Yes
 
 Installation
 ------------
-1. Check the `releases <https://github.com/runfalk/synology-wireguard/releases>`_
+1. Check the `releases <https://github.com/smartekIT/synology-wireguard/releases>`_
    page for SPKs for your platform and DSM version. If there is no SPK you have to compile it
    yourself using the instruction below. There are also places with `precompiled files <https://www.blackvoid.club/wireguard-spk-for-your-synology-nas/>`
 
@@ -187,12 +187,15 @@ if successful, you will get something like:
 Very Important Note:
 --------------------
 
-if your setup or goal is to be able to use docker image WG-Easy on Synology NAS as a docker container and not to manage Wireguard via the host, then we recommend disabling host wg-autostart:
+if your setup or goal is to be able to use docker image `WG-Easy <https://wg-easy.github.io/wg-easy/latest>`_ on Synology NAS as a docker container and not to manage Wireguard via the host, then we recommend disabling host wg-autostart:
+
 Run the following on the NAS host ensures the host package only loads the wireguard kernel module on boot and leaves wg0 completely to wg-easy without any conflict.
 
 .. code-block::
 
   sudo wg-autostart disable wg0
+
+More information on how to setup WG-Easy docker image `here <https://www.blackvoid.club/wireguard-vpn-for-your-synology-nas/>`_
 
 Compiling
 ---------
