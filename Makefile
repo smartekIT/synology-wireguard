@@ -81,4 +81,5 @@ install: all
 	install $(ROOT_DIR)/wireguard/wg-autostart $(DESTDIR)/wireguard/
 
 clean:
-	rm -rf $(LIBMNL_TAR) $(LIBMNL_DIR) $(WIREGUARD_TAR) $(WIREGUARD_DIR) $(WIREGUARD_TOOLS_TAR) $(WIREGUARD_TOOLS_DIR)
+	rm -rf $(LIBMNL_DIR) $(WIREGUARD_DIR) $(WIREGUARD_TOOLS_DIR)
+
