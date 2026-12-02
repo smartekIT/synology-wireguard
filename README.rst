@@ -56,7 +56,7 @@ DS213j      armada370  *N/A*       No (Kernel version too old)
 DS213j      armada370  *N/A*       No (Kernel version too old)
 DS214play   armada370  *N/A*       No (Kernel version too old)
 DS214se     armada370  *N/A*       No (Kernel version too old)
-DS216+II    braswell   6.2         Yes
+DS216+II    braswell   7.4         Yes
 DS216se     armada370  *N/A*       No (Kernel version too old)
 DS216Play   monaco     6.2         Yes
 DS218       rtd1296    6.2         Yes
@@ -72,7 +72,7 @@ DS713+      cedarview  6.2         Yes
 DS716+II    braswell   6.2         Yes
 DS718+      apollolake 6.2         Yes
 DS720+      geminilake 7.0         Yes
-DS916+      braswell   6.2/7.0     Yes
+DS916+      braswell   6.2/7.0/7.4 Yes
 DS918+      apollolake 6.2         Yes
 DS920+      geminilake 7.2         Yes
 RS1221+     v1000      7.0         Yes
